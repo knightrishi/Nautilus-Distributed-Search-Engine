@@ -5,6 +5,7 @@ import com.arnav.distributedsearchengine.repository.DocumentRepository;
 import com.arnav.distributedsearchengine.repository.InvertedIndexRepository;
 import com.arnav.distributedsearchengine.entity.Document;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.HashMap;
 import java.util.List;
@@ -35,7 +36,10 @@ public class IndexingService {
         this.stopWordService = stopWordService;
         this.stemmerService = stemmerService;
     }
+    @Transactional
     public void indexDocument(Document document){
+        invertedIndexRepository.deleteByDocumentId(document.getId());
+
         // Extract title and text
         ParsedContent parsedContent = parsingService.parse(document.getHtmlContent());
 
@@ -61,6 +65,7 @@ public class IndexingService {
 
 
     }
+    @Transactional
     public void indexAllDocuments(){
         List<Document> documents = documentRepository.findByIsIndexedFalse();
         for(Document document:documents){

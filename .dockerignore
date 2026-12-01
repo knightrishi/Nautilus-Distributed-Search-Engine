@@ -1,0 +1,6 @@
+target/
+search-engine-ui/
+.git/
+.idea/
+data/
+*.iml

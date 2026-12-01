@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: distributed-search-engine-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: CORS_ALLOWED_ORIGINS
+        value: "*"
+      - key: SEED_DEMO_DATA
+        value: "true"
